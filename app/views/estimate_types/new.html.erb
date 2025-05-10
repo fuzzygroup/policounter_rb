@@ -1,0 +1,11 @@
+<% content_for :title, "New estimate type" %>
+
+<h1>New estimate type</h1>
+
+<%= render "form", estimate_type: @estimate_type %>
+
+<br>
+
+<div>
+  <%= link_to "Back to estimate types", estimate_types_path %>
+</div>

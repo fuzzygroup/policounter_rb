@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Estimate types" %>
+
+<h1>Estimate types</h1>
+
+<div id="estimate_types">
+  <% @estimate_types.each do |estimate_type| %>
+    <%= render estimate_type %>
+    <p>
+      <%= link_to "Show this estimate type", estimate_type %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New estimate type", new_estimate_type_path %>

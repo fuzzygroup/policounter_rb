@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @estimate_type %>
+
+<div>
+  <%= link_to "Edit this estimate type", edit_estimate_type_path(@estimate_type) %> |
+  <%= link_to "Back to estimate types", estimate_types_path %>
+
+  <%= button_to "Destroy this estimate type", @estimate_type, method: :delete %>
+</div>

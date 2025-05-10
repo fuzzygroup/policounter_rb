@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  resources :estimates
+  resources :estimate_types
+  resources :events
   resources :vetting_transcripts
   resources :vetting_questions
   resources :groups

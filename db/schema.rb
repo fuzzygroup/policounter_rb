@@ -10,9 +10,42 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_22_083405) do
+ActiveRecord::Schema[8.0].define(version: 2025_05_10_171000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "estimate_types", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "estimates", force: :cascade do |t|
+    t.bigint "event_id"
+    t.bigint "estimate_type_id"
+    t.bigint "user_id"
+    t.integer "metric"
+    t.datetime "estimate_at"
+    t.float "confidence"
+    t.string "ip_address"
+    t.string "user_agent"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["estimate_type_id"], name: "index_estimates_on_estimate_type_id"
+    t.index ["event_id"], name: "index_estimates_on_event_id"
+    t.index ["user_id"], name: "index_estimates_on_user_id"
+  end
+
+  create_table "events", force: :cascade do |t|
+    t.string "name"
+    t.date "date_start"
+    t.date "date_end"
+    t.string "city"
+    t.string "state"
+    t.string "country"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
 
   create_table "groups", force: :cascade do |t|
     t.string "name"
@@ -101,6 +134,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_22_083405) do
     t.index ["user_id"], name: "index_vetting_transcripts_on_user_id"
   end
 
+  add_foreign_key "estimates", "estimate_types"
+  add_foreign_key "estimates", "events"
+  add_foreign_key "estimates", "users"
   add_foreign_key "groups", "organizations"
   add_foreign_key "users", "organizations"
   add_foreign_key "vetting_questions", "groups"
